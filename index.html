@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OBLIVION HUB</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0B0B0B;
+            color: #E5E5E5;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Header Navigation */
+        .navbar {
+            background-color: #0B0B0B;
+            border-bottom: 1px solid #00FF9F;
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: #00FF9F !important;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px #00FF9F;
+        }
+
+        .nav-link {
+            color: #E5E5E5 !important;
+            margin: 0 0.5rem;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #00FF9F !important;
+            text-shadow: 0 0 10px #00FF9F;
+            border-bottom: 2px solid #00FF9F;
+        }
+
+        .lang-btn {
+            background-color: transparent;
+            border: 1px solid #00FF9F;
+            color: #E5E5E5;
+            padding: 0.3rem 0.8rem;
+            margin: 0 0.3rem;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            border-radius: 3px;
+        }
+
+        .lang-btn:hover,
+        .lang-btn.active {
+            background-color: #00FF9F;
+            color: #0B0B0B;
+            box-shadow: 0 0 15px #00FF9F;
+        }
+
+        /* Sections */
+        section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+            padding: 2rem;
+            min-height: calc(100vh - 80px);
+        }
+
+        section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Cards */
+        .card-custom {
+            background-color: #1A1A1A;
+            border: 1px solid #00FF9F;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .card-custom:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 255, 159, 0.2);
+            border-color: #FF3F6C;
+        }
+
+        .card-title {
+            color: #00FF9F;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-text {
+            color: #E5E5E5;
+            font-size: 0.95rem;
+        }
+
+        .badge-custom {
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin: 0.3rem;
+            display: inline-block;
+        }
+
+        .badge-active {
+            background-color: #00FF9F;
+            color: #0B0B0B;
+        }
+
+        .badge-completed {
+            background-color: #FF3F6C;
+            color: #E5E5E5;
+        }
+
+        .badge-onhold {
+            background-color: #666;
+            color: #E5E5E5;
+        }
+
+        .badge-high {
+            background-color: #FF3F6C;
+            color: #E5E5E5;
+        }
+
+        .badge-medium {
+            background-color: #00FF9F;
+            color: #0B0B0B;
+        }
+
+        .badge-low {
+            background-color: #666;
+            color: #E5E5E5;
+        }
+
+        /* Buttons */
+        .btn-custom {
+            background-color: transparent;
+            border: 2px solid #00FF9F;
+            color: #00FF9F;
+            padding: 0.6rem 1.2rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 0.5rem;
+        }
+
+        .btn-custom:hover {
+            background-color: #00FF9F;
+            color: #0B0B0B;
+            box-shadow: 0 0 20px #00FF9F;
+            transform: scale(1.05);
+        }
+
+        .btn-danger-custom {
+            border-color: #FF3F6C;
+            color: #FF3F6C;
+        }
+
+        .btn-danger-custom:hover {
+            background-color: #FF3F6C;
+            color: #E5E5E5;
+            box-shadow: 0 0 20px #FF3F6C;
+        }
+
+        .btn-secondary-custom {
+            border-color: #666;
+            color: #E5E5E5;
+        }
+
+        .btn-secondary-custom:hover {
+            background-color: #666;
+            box-shadow: 0 0 15px #666;
+        }
+
+        /* Forms */
+        .form-control-custom {
+            background-color: #1A1A1A;
+            border: 1px solid #00FF9F;
+            color: #E5E5E5;
+            padding: 0.75rem;
+            border-radius: 5px;
+            margin: 0.5rem 0;
+        }
+
+        .form-control-custom:focus {
+            background-color: #1A1A1A;
+            color: #E5E5E5;
+            border-color: #FF3F6C;
+            box-shadow: 0 0 15px rgba(255, 63, 108, 0.3);
+        }
+
+        .form-select-custom {
+            background-color: #1A1A1A;
+            border: 1px solid #00FF9F;
+            color: #E5E5E5;
+            padding: 0.75rem;
+            border-radius: 5px;
+            margin: 0.5rem 0;
+        }
+
+        .form-select-custom:focus {
+            background-color: #1A1A1A;
+            color: #E5E5E5;
+            border-color: #FF3F6C;
+            box-shadow: 0 0 15px rgba(255, 63, 108, 0.3);
+        }
+
+        .form-select-custom option {
+            background-color: #1A1A1A;
+            color: #E5E5E5;
+        }
+
+        /* Dashboard Stats */
+        .stat-box {
+            background-color: #1A1A1A;
+            border: 2px solid #00FF9F;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            margin: 1rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .stat-box:hover {
+            border-color: #FF3F6C;
+            box-shadow: 0 8px 25px rgba(255, 63, 108, 0.2);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            color: #00FF9F;
+            font-weight: 700;
+            margin: 0.5rem 0;
+        }
+
+        .stat-label {
+            color: #E5E5E5;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* AI Suggestions Panel */
+        .ai-panel {
+            background: linear-gradient(135deg, #1A1A1A 0%, #2A1A2A 100%);
+            border: 2px solid #FF3F6C;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 20px rgba(255, 63, 108, 0.2);
+        }
+
+        .ai-title {
+            color: #FF3F6C;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 10px #FF3F6C;
+        }
+
+        .ai-suggestion {
+            background-color: rgba(0, 255, 159, 0.1);
+            border-left: 3px solid #00FF9F;
+            padding: 0.8rem;
+            margin: 0.5rem 0;
+            border-radius: 3px;
+            color: #E5E5E5;
+        }
+
+        /* Charts */
+        .chart-container {
+            background-color: #1A1A1A;
+            border: 1px solid #00FF9F;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            position: relative;
+            height: 400px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Network Graph */
+        .network-container {
+            background-color: #1A1A1A;
+            border: 1px solid #00FF9F;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            height: 500px;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .network-node {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background-color: #1A1A1A;
+            border: 2px solid #00FF9F;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #E5E5E5;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px rgba(0, 255, 159, 0.3);
+        }
+
+        .network-node:hover {
+            border-color: #FF3F6C;
+            box-shadow: 0 0 20px #FF3F6C;
+            background-color: rgba(255, 63, 108, 0.1);
+        }
+
+        /* Filter Buttons */
+        .filter-btn {
+            background-color: transparent;
+            border: 1px solid #00FF9F;
+            color: #E5E5E5;
+            padding: 0.5rem 1rem;
+            margin: 0.3rem;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background-color: #00FF9F;
+            color: #0B0B0B;
+            box-shadow: 0 0 15px #00FF9F;
+        }
+
+        /* Modal */
+        .modal-custom {
+            background-color: rgba(11, 11, 11, 0.95);
+            border: 2px solid #00FF9F;
+        }
+
+        .modal-header-custom {
+            border-bottom: 1px solid #00FF9F;
+            background-color: #1A1A1A;
+        }
+
+        .modal-title-custom {
+            color: #00FF9F;
+            font-weight: 700;
+        }
+
+        .modal-body-custom {
+            background-color: #0B0B0B;
+        }
+
+        .close-custom {
+            color: #00FF9F;
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .close-custom:hover {
+            color: #FF3F6C;
+            transform: scale(1.2);
+        }
+
+        /* Grid Layout */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2,
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1A1A1A;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #00FF9F;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FF3F6C;
+        }
+
+        /* Title */
+        h1, h2, h3 {
+            color: #00FF9F;
+            font-weight: 700;
+            text-shadow: 0 0 10px rgba(0, 255, 159, 0.3);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" data-i18n="logo">OBLIVION HUB</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" onclick="switchSection('dashboard')" data-i18n="nav_dashboard">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" onclick="switchSection('goals')" data-i18n="nav_goals">Goals</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" onclick="switchSection('projects')" data-i18n="nav_projects">Projects</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" onclick="switchSection('ideas')" data-i18n="nav_ideas">Ideas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" onclick="switchSection('analytics')" data-i18n="nav_analytics">Analytics</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" onclick="switchSection('settings')" data-i18n="nav_settings">Settings</a>
+                    </li>
+                </ul>
+                <div class="ms-auto">
+                    <button class="lang-btn active" onclick="setLanguage('en')">EN</button>
+                    <button class="lang-btn" onclick="setLanguage('ru')">RU</button>
+                    <button class="lang-btn" onclick="setLanguage('uz')">UZ</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="active">
+        <h1 class="section-title" data-i18n="dashboard_title">Dashboard</h1>
+
+        <!-- Statistics -->
+        <div class="grid-3">
+            <div class="stat-box">
+                <div class="stat-label" data-i18n="total_goals">Total Goals</div>
+                <div class="stat-number" id="goals-count">0</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label" data-i18n="total_projects">Total Projects</div>
+                <div class="stat-number" id="projects-count">0</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label" data-i18n="total_ideas">Total Ideas</div>
+                <div class="stat-number" id="ideas-count">0</div>
+            </div>
+        </div>
+
+        <!-- AI Suggestions -->
+        <div class="ai-panel">
+            <div class="ai-title" data-i18n="ai_suggestions">🧠 AI Suggestions</div>
+            <div id="ai-suggestions-container"></div>
+        </div>
+
+        <!-- Charts -->
+        <div class="grid-2">
+            <div class="chart-container">
+                <canvas id="goalsChart"></canvas>
+            </div>
+            <div class="chart-container">
+                <canvas id="projectsChart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- Goals Section -->
+    <section id="goals">
+        <h1 class="section-title" data-i18n="goals_title">Goals</h1>
+
+        <button class="btn-custom" onclick="showGoalModal()" data-i18n="add_goal">+ Add Goal</button>
+
+        <div id="goals-container"></div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <h1 class="section-title" data-i18n="projects_title">Projects</h1>
+
+        <button class="btn-custom" onclick="showProjectModal()" data-i18n="add_project">+ Add Project</button>
+
+        <div>
+            <button class="filter-btn active" onclick="filterProjects('all')" data-i18n="all">All</button>
+            <button class="filter-btn" onclick="filterProjects('Active')" data-i18n="active">Active</button>
+            <button class="filter-btn" onclick="filterProjects('Completed')" data-i18n="completed">Completed</button>
+            <button class="filter-btn" onclick="filterProjects('On Hold')" data-i18n="on_hold">On Hold</button>
+        </div>
+
+        <div id="projects-container"></div>
+    </section>
+
+    <!-- Ideas Section -->
+    <section id="ideas">
+        <h1 class="section-title" data-i18n="ideas_title">Ideas</h1>
+
+        <button class="btn-custom" onclick="showIdeaModal()" data-i18n="add_idea">+ Add Idea</button>
+
+        <div>
+            <button class="filter-btn active" onclick="filterIdeas('all')" data-i18n="all">All</button>
+            <button class="filter-btn" onclick="filterIdeas('High')" data-i18n="high">High</button>
+            <button class="filter-btn" onclick="filterIdeas('Medium')" data-i18n="medium">Medium</button>
+            <button class="filter-btn" onclick="filterIdeas('Low')" data-i18n="low">Low</button>
+        </div>
+
+        <!-- Network Graph -->
+        <div class="network-container">
+            <canvas id="ideaNetwork"></canvas>
+        </div>
+
+        <div id="ideas-container"></div>
+    </section>
+
+    <!-- Analytics Section -->
+    <section id="analytics">
+        <h1 class="section-title" data-i18n="analytics_title">Analytics</h1>
+
+        <div class="grid-2">
+            <div class="chart-container">
+                <canvas id="goalsCompletionChart"></canvas>
+            </div>
+            <div class="chart-container">
+                <canvas id="projectsDistributionChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="ideasImportanceChart"></canvas>
+        </div>
+    </section>
+
+    <!-- Settings Section -->
+    <section id="settings">
+        <h1 class="section-title" data-i18n="settings_title">Settings</h1>
+
+        <div class="card-custom">
+            <h3 data-i18n="language">Language</h3>
+            <p data-i18n="language_desc">Select your preferred language</p>
+            <button class="btn-custom active" onclick="setLanguage('en')">English</button>
+            <button class="btn-custom" onclick="setLanguage('ru')">Русский</button>
+            <button class="btn-custom" onclick="setLanguage('uz')">Ўзбек</button>
+        </div>
+
+        <div class="card-custom">
+            <h3 data-i18n="export_data">Export Data</h3>
+            <p data-i18n="export_data_desc">Download all your data as JSON</p>
+            <button class="btn-custom" onclick="exportData()" data-i18n="export">Export</button>
+        </div>
+
+        <div class="card-custom">
+            <h3 data-i18n="clear_all">Clear All Data</h3>
+            <p data-i18n="clear_all_desc">This action cannot be undone</p>
+            <button class="btn-danger-custom" onclick="clearAllData()" data-i18n="clear">Clear All</button>
+        </div>
+
+        <div class="card-custom">
+            <h3 data-i18n="about">About</h3>
+            <p data-i18n="about_desc">OBLIVION HUB v1.0 - Minimal INTJ Productivity System</p>
+            <p data-i18n="about_developer">Developed for maximum efficiency and clarity</p>
+        </div>
+    </section>
+
+    <!-- Modals -->
+    <!-- Goal Modal -->
+    <div id="goalModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:1000; padding:2rem; overflow-y:auto;">
+        <div style="background-color:#1A1A1A; border:2px solid #00FF9F; border-radius:8px; padding:2rem; max-width:500px; margin:2rem auto;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+                <h2 class="modal-title-custom" id="goalModalTitle" data-i18n="add_goal">Add Goal</h2>
+                <span class="close-custom" onclick="closeGoalModal()">&times;</span>
+            </div>
+            <input type="text" id="goalTitle" class="form-control-custom" placeholder="Goal title" data-i18n-placeholder="goal_title">
+            <textarea id="goalDescription" class="form-control-custom" placeholder="Description" data-i18n-placeholder="description" style="resize:vertical;"></textarea>
+            <select id="goalPriority" class="form-select-custom" data-i18n-placeholder="priority">
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+            </select>
+            <button class="btn-custom" onclick="saveGoal()" style="width:100%; margin-top:1rem;" data-i18n="save">Save Goal</button>
+        </div>
+    </div>
+
+    <!-- Project Modal -->
+    <div id="projectModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:1000; padding:2rem; overflow-y:auto;">
+        <div style="background-color:#1A1A1A; border:2px solid #00FF9F; border-radius:8px; padding:2rem; max-width:500px; margin:2rem auto;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+                <h2 class="modal-title-custom" id="projectModalTitle" data-i18n="add_project">Add Project</h2>
+                <span class="close-custom" onclick="closeProjectModal()">&times;</span>
+            </div>
+            <input type="text" id="projectTitle" class="form-control-custom" placeholder="Project title" data-i18n-placeholder="project_title">
+            <textarea id="projectDescription" class="form-control-custom" placeholder="Description" data-i18n-placeholder="description" style="resize:vertical;"></textarea>
+            <select id="projectStatus" class="form-select-custom">
+                <option value="Active">Active</option>
+                <option value="On Hold">On Hold</option>
+                <option value="Completed">Completed</option>
+            </select>
+            <input type="text" id="projectTags" class="form-control-custom" placeholder="Tags (comma-separated)" data-i18n-placeholder="tags">
+            <button class="btn-custom" onclick="saveProject()" style="width:100%; margin-top:1rem;" data-i18n="save">Save Project</button>
+        </div>
+    </div>
+
+    <!-- Idea Modal -->
+    <div id="ideaModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:1000; padding:2rem; overflow-y:auto;">
+        <div style="background-color:#1A1A1A; border:2px solid #00FF9F; border-radius:8px; padding:2rem; max-width:500px; margin:2rem auto;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+                <h2 class="modal-title-custom" id="ideaModalTitle" data-i18n="add_idea">Add Idea</h2>
+                <span class="close-custom" onclick="closeIdeaModal()">&times;</span>
+            </div>
+            <input type="text" id="ideaTitle" class="form-control-custom" placeholder="Idea title" data-i18n-placeholder="idea_title">
+            <textarea id="ideaDescription" class="form-control-custom" placeholder="Description" data-i18n-placeholder="description" style="resize:vertical;"></textarea>
+            <select id="ideaImportance" class="form-select-custom">
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+            </select>
+            <input type="text" id="ideaTags" class="form-control-custom" placeholder="Tags (comma-separated)" data-i18n-placeholder="tags">
+            <button class="btn-custom" onclick="saveIdea()" style="width:100%; margin-top:1rem;" data-i18n="save">Save Idea</button>
+        </div>
+    </div>
+
+    <script>
+        // ========== TRANSLATIONS ==========
+        const translations = {
+            en: {
+                logo: 'OBLIVION HUB',
+                nav_dashboard: 'Dashboard',
+                nav_goals: 'Goals',
+                nav_projects: 'Projects',
+                nav_ideas: 'Ideas',
+                nav_analytics: 'Analytics',
+                nav_settings: 'Settings',
+                dashboard_title: 'Dashboard',
+                goals_title: 'Goals',
+                projects_title: 'Projects',
+                ideas_title: 'Ideas',
+                analytics_title: 'Analytics',
+                settings_title: 'Settings',
+                total_goals: 'Total Goals',
+                total_projects: 'Total Projects',
+                total_ideas: 'Total Ideas',
+                ai_suggestions: '🧠 AI Suggestions',
+                add_goal: '+ Add Goal',
+                add_project: '+ Add Project',
+                add_idea: '+ Add Idea',
+                goal_title: 'Goal title',
+                project_title: 'Project title',
+                idea_title: 'Idea title',
+                description: 'Description',
+                priority: 'Priority',
+                tags: 'Tags (comma-separated)',
+                save: 'Save',
+                all: 'All',
+                active: 'Active',
+                completed: 'Completed',
+                on_hold: 'On Hold',
+                high: 'High',
+                medium: 'Medium',
+                low: 'Low',
+                language: 'Language',
+                language_desc: 'Select your preferred language',
+                export_data: 'Export Data',
+                export_data_desc: 'Download all your data as JSON',
+                export: 'Export',
+                clear_all: 'Clear All Data',
+                clear_all_desc: 'This action cannot be undone',
+                clear: 'Clear All',
+                about: 'About',
+                about_desc: 'OBLIVION HUB v1.0 - Minimal INTJ Productivity System',
+                about_developer: 'Developed for maximum efficiency and clarity',
+                edit: 'Edit',
+                delete: 'Delete',
+                mark_completed: 'Mark Completed',
+                mark_active: 'Mark Active',
+                focus_high_goals: '📌 Focus on high priority goals first',
+                review_inactive: '⚠️ Review inactive projects',
+                expand_promising: '💡 Expand your most promising ideas',
+            },
+            ru: {
+                logo: 'OBLIVION HUB',
+                nav_dashboard: 'Панель',
+                nav_goals: 'Цели',
+                nav_projects: 'Проекты',
+                nav_ideas: 'Идеи',
+                nav_analytics: 'Аналитика',
+                nav_settings: 'Настройки',
+                dashboard_title: 'Панель управления',
+                goals_title: 'Цели',
+                projects_title: 'Проекты',
+                ideas_title: 'Идеи',
+                analytics_title: 'Аналитика',
+                settings_title: 'Настройки',
+                total_goals: 'Всего целей',
+                total_projects: 'Всего проектов',
+                total_ideas: 'Всего идей',
+                ai_suggestions: '🧠 Предложения ИИ',
+                add_goal: '+ Добавить цель',
+                add_project: '+ Добавить проект',
+                add_idea: '+ Добавить идею',
+                goal_title: 'Название цели',
+                project_title: 'Название проекта',
+                idea_title: 'Название идеи',
+                description: 'Описание',
+                priority: 'Приоритет',
+                tags: 'Теги (через запятую)',
+                save: 'Сохранить',
+                all: 'Все',
+                active: 'Активно',
+                completed: 'Завершено',
+                on_hold: 'На удержании',
+                high: 'Высокий',
+                medium: 'Средний',
+                low: 'Низкий',
+                language: 'Язык',
+                language_desc: 'Выберите ваш предпочтительный язык',
+                export_data: 'Экспорт данных',
+                export_data_desc: 'Загрузите все ваши данные как JSON',
+                export: 'Экспорт',
+                clear_all: 'Очистить все данные',
+                clear_all_desc: 'Это действие невозможно отменить',
+                clear: 'Очистить все',
+                about: 'О программе',
+                about_desc: 'OBLIVION HUB v1.0 - Минимальная система производительности INTJ',
+                about_developer: 'Разработано для максимальной эффективности и ясности',
+                edit: 'Редактировать',
+                delete: 'Удалить',
+                mark_completed: 'Отметить как завершено',
+                mark_active: 'Отметить как активно',
+                focus_high_goals: '📌 Сосредоточьтесь на целях с высоким приоритетом',
+                review_inactive: '⚠️ Пересмотрите неактивные проекты',
+                expand_promising: '💡 Расширьте свои самые многообещающие идеи',
+            },
+            uz: {
+                logo: 'OBLIVION HUB',
+                nav_dashboard: 'Панель',
+                nav_goals: 'Maqsadlar',
+                nav_projects: 'Loyihalar',
+                nav_ideas: 'G\'oyalar',
+                nav_analytics: 'Analitika',
+                nav_settings: 'Sozlamalar',
+                dashboard_title: 'Boshqaruv paneli',
+                goals_title: 'Maqsadlar',
+                projects_title: 'Loyihalar',
+                ideas_title: 'G\'oyalar',
+                analytics_title: 'Analitika',
+                settings_title: 'Sozlamalar',
+                total_goals: 'Jami maqsadlar',
+                total_projects: 'Jami loyihalar',
+                total_ideas: 'Jami g\'oyalar',
+                ai_suggestions: '🧠 AI Takliftlari',
+                add_goal: '+ Maqsad qo\'shish',
+                add_project: '+ Loyiha qo\'shish',
+                add_idea: '+ G\'oya qo\'shish',
+                goal_title: 'Maqsad nomi',
+                project_title: 'Loyiha nomi',
+                idea_title: 'G\'oya nomi',
+                description: 'Tasnifi',
+                priority: 'Muhimlik',
+                tags: 'Teglar (vergul bilan ajratilgan)',
+                save: 'Saqlash',
+                all: 'Barchasi',
+                active: 'Faol',
+                completed: 'Tugallangan',
+                on_hold: 'Kutilmoqda',
+                high: 'Yuqori',
+                medium: 'O\'rta',
+                low: 'Past',
+                language: 'Til',
+                language_desc: 'Sizning afzal tilni tanlang',
+                export_data: 'Ma\'lumotlarni eksport qilish',
+                export_data_desc: 'Barcha ma\'lumotlaringizni JSON sifatida yuklab oling',
+                export: 'Eksport',
+                clear_all: 'Barcha ma\'lumotlarni o\'chirish',
+                clear_all_desc: 'Bu amalni bekor qilib bo\'lmaydi',
+                clear: 'Barcha ma\'lumotlarni o\'chirish',
+                about: 'Haqida',
+                about_desc: 'OBLIVION HUB v1.0 - Minimal INTJ Mahsuldorligi Tizimi',
+                about_developer: 'Maksimal samaradorlik va aniqlik uchun ishlab chiqilgan',
+                edit: 'Tahrirlash',
+                delete: 'O\'chirish',
+                mark_completed: 'Tugallangan deb belgilash',
+                mark_active: 'Faol deb belgilash',
+                focus_high_goals: '📌 Yuqori ustuvorlikli maqsadlarga e\'tibor bering',
+                review_inactive: '⚠️ Faol bo\'lmagan loyihalarni ko\'rib chiqing',
+                expand_promising: '💡 Eng umidli g\'oyalaringizni kengaytiring',
+            }
+        };
+
+        let currentLanguage = localStorage.getItem('oblivion_language') || 'en';
+
+        // ========== LOCALSTORAGE ==========
+        function loadData(key) {
+            return JSON.parse(localStorage.getItem(key)) || [];
+        }
+
+        function saveData(key, data) {
+            localStorage.setItem(key, JSON.stringify(data));
+        }
+
+        const goalsData = loadData('oblivion_goals');
+        const projectsData = loadData('oblivion_projects');
+        const ideasData = loadData('oblivion_ideas');
+
+        // ========== SECTION SWITCHING ==========
+        function switchSection(sectionId) {
+            document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+            event.target.classList.add('active');
+
+            if (sectionId === 'dashboard') {
+                updateDashboard();
+                setTimeout(() => {
+                    renderDashboardCharts();
+                }, 100);
+            } else if (sectionId === 'analytics') {
+                setTimeout(() => {
+                    renderAnalyticsCharts();
+                }, 100);
+            } else if (sectionId === 'ideas') {
+                setTimeout(() => {
+                    drawIdeaNetwork();
+                }, 100);
+            }
+        }
+
+        // ========== LANGUAGE SYSTEM ==========
+        function setLanguage(lang) {
+            currentLanguage = lang;
+            localStorage.setItem('oblivion_language', lang);
+            
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            applyTranslations();
+        }
+
+        function applyTranslations() {
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[currentLanguage][key]) {
+                    element.textContent = translations[currentLanguage][key];
+                }
+            });
+
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(element => {
+                const key = element.getAttribute('data-i18n-placeholder');
+                if (translations[currentLanguage][key]) {
+                    element.placeholder = translations[currentLanguage][key];
+                }
+            });
+        }
+
+        // ========== GOALS FUNCTIONS ==========
+        function generateId() {
+            return Date.now().toString(36) + Math.random().toString(36).substr(2);
+        }
+
+        function showGoalModal(goal = null) {
+            document.getElementById('goalModal').style.display = 'block';
+            if (goal) {
+                document.getElementById('goalTitle').value = goal.title;
+                document.getElementById('goalDescription').value = goal.description;
+                document.getElementById('goalPriority').value = goal.priority;
+                document.getElementById('goalModalTitle').textContent = translations[currentLanguage]['edit'] || 'Edit Goal';
+            } else {
+                document.getElementById('goalTitle').value = '';
+                document.getElementById('goalDescription').value = '';
+                document.getElementById('goalPriority').value = 'Medium';
+                document.getElementById('goalModalTitle').textContent = translations[currentLanguage]['add_goal'] || 'Add Goal';
+            }
+        }
+
+        function closeGoalModal() {
+            document.getElementById('goalModal').style.display = 'none';
+        }
+
+        function saveGoal() {
+            const title = document.getElementById('goalTitle').value.trim();
+            const description = document.getElementById('goalDescription').value.trim();
+            const priority = document.getElementById('goalPriority').value;
+
+            if (!title) {
+                alert('Please enter a goal title');
+                return;
+            }
+
+            const goal = {
+                id: generateId(),
+                title,
+                description,
+                status: 'Active',
+                priority,
+                createdAt: new Date().toISOString()
+            };
+
+            goalsData.push(goal);
+            saveData('oblivion_goals', goalsData);
+            closeGoalModal();
+            renderGoals();
+            updateDashboard();
+        }
+
+        function renderGoals() {
+            const container = document.getElementById('goals-container');
+            container.innerHTML = '';
+
+            goalsData.forEach(goal => {
+                const card = document.createElement('div');
+                card.className = 'card-custom';
+                card.innerHTML = `
+                    <div style="display:flex; justify-content:space-between; align-items:start;">
+                        <div style="flex:1;">
+                            <h4 class="card-title">${escapeHtml(goal.title)}</h4>
+                            <p class="card-text">${escapeHtml(goal.description)}</p>
+                            <div>
+                                <span class="badge-custom badge-${goal.status.toLowerCase()}">${goal.status}</span>
+                                <span class="badge-custom badge-${goal.priority.toLowerCase()}">${goal.priority}</span>
+                            </div>
+                        </div>
+                        <div>
+                            <button class="btn-custom btn-secondary-custom" onclick="deleteGoal('${goal.id}')" style="padding:0.4rem 0.8rem; font-size:0.8rem;" data-i18n="delete">Delete</button>
+                            <button class="btn-custom" onclick="toggleGoalStatus('${goal.id}')" style="padding:0.4rem 0.8rem; font-size:0.8rem; margin-left:0.5rem;" data-i18n="mark_completed">${goal.status === 'Active' ? 'Mark Completed' : 'Mark Active'}</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function deleteGoal(id) {
+            const index = goalsData.findIndex(g => g.id === id);
+            if (index !== -1) {
+                goalsData.splice(index, 1);
+                saveData('oblivion_goals', goalsData);
+                renderGoals();
+                updateDashboard();
+            }
+        }
+
+        function toggleGoalStatus(id) {
+            const goal = goalsData.find(g => g.id === id);
+            if (goal) {
+                goal.status = goal.status === 'Active' ? 'Completed' : 'Active';
+                saveData('oblivion_goals', goalsData);
+                renderGoals();
+                updateDashboard();
+            }
+        }
+
+        // ========== PROJECTS FUNCTIONS ==========
+        function showProjectModal(project = null) {
+            document.getElementById('projectModal').style.display = 'block';
+            if (project) {
+                document.getElementById('projectTitle').value = project.title;
+                document.getElementById('projectDescription').value = project.description;
+                document.getElementById('projectStatus').value = project.status;
+                document.getElementById('projectTags').value = project.tags.join(', ');
+                document.getElementById('projectModalTitle').textContent = translations[currentLanguage]['edit'] || 'Edit Project';
+            } else {
+                document.getElementById('projectTitle').value = '';
+                document.getElementById('projectDescription').value = '';
+                document.getElementById('projectStatus').value = 'Active';
+                document.getElementById('projectTags').value = '';
+                document.getElementById('projectModalTitle').textContent = translations[currentLanguage]['add_project'] || 'Add Project';
+            }
+        }
+
+        function closeProjectModal() {
+            document.getElementById('projectModal').style.display = 'none';
+        }
+
+        function saveProject() {
+            const title = document.getElementById('projectTitle').value.trim();
+            const description = document.getElementById('projectDescription').value.trim();
+            const status = document.getElementById('projectStatus').value;
+            const tags = document.getElementById('projectTags').value.split(',').map(t => t.trim()).filter(t => t);
+
+            if (!title) {
+                alert('Please enter a project title');
+                return;
+            }
+
+            const project = {
+                id: generateId(),
+                title,
+                description,
+                status,
+                tags,
+                createdAt: new Date().toISOString()
+            };
+
+            projectsData.push(project);
+            saveData('oblivion_projects', projectsData);
+            closeProjectModal();
+            renderProjects();
+            updateDashboard();
+        }
+
+        function renderProjects(filter = 'all') {
+            const container = document.getElementById('projects-container');
+            container.innerHTML = '';
+
+            const filtered = filter === 'all' ? projectsData : projectsData.filter(p => p.status === filter);
+
+            filtered.forEach(project => {
+                const card = document.createElement('div');
+                card.className = 'card-custom';
+                card.innerHTML = `
+                    <div style="display:flex; justify-content:space-between; align-items:start;">
+                        <div style="flex:1;">
+                            <h4 class="card-title">${escapeHtml(project.title)}</h4>
+                            <p class="card-text">${escapeHtml(project.description)}</p>
+                            <div style="margin:0.5rem 0;">
+                                <span class="badge-custom badge-${project.status.toLowerCase().replace(' ', '')}">${project.status}</span>
+                                ${project.tags.map(tag => `<span class="badge-custom" style="background-color:rgba(0,255,159,0.2); border:1px solid #00FF9F;">${escapeHtml(tag)}</span>`).join('')}
+                            </div>
+                        </div>
+                        <div>
+                            <button class="btn-custom btn-secondary-custom" onclick="deleteProject('${project.id}')" style="padding:0.4rem 0.8rem; font-size:0.8rem;" data-i18n="delete">Delete</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function deleteProject(id) {
+            const index = projectsData.findIndex(p => p.id === id);
+            if (index !== -1) {
+                projectsData.splice(index, 1);
+                saveData('oblivion_projects', projectsData);
+                renderProjects();
+                updateDashboard();
+            }
+        }
+
+        function filterProjects(status) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            renderProjects(status);
+        }
+
+        // ========== IDEAS FUNCTIONS ==========
+        function showIdeaModal(idea = null) {
+            document.getElementById('ideaModal').style.display = 'block';
+            if (idea) {
+                document.getElementById('ideaTitle').value = idea.title;
+                document.getElementById('ideaDescription').value = idea.description;
+                document.getElementById('ideaImportance').value = idea.importance;
+                document.getElementById('ideaTags').value = idea.tags.join(', ');
+                document.getElementById('ideaModalTitle').textContent = translations[currentLanguage]['edit'] || 'Edit Idea';
+            } else {
+                document.getElementById('ideaTitle').value = '';
+                document.getElementById('ideaDescription').value = '';
+                document.getElementById('ideaImportance').value = 'Medium';
+                document.getElementById('ideaTags').value = '';
+                document.getElementById('ideaModalTitle').textContent = translations[currentLanguage]['add_idea'] || 'Add Idea';
+            }
+        }
+
+        function closeIdeaModal() {
+            document.getElementById('ideaModal').style.display = 'none';
+        }
+
+        function saveIdea() {
+            const title = document.getElementById('ideaTitle').value.trim();
+            const description = document.getElementById('ideaDescription').value.trim();
+            const importance = document.getElementById('ideaImportance').value;
+            const tags = document.getElementById('ideaTags').value.split(',').map(t => t.trim()).filter(t => t);
+
+            if (!title) {
+                alert('Please enter an idea title');
+                return;
+            }
+
+            const idea = {
+                id: generateId(),
+                title,
+                description,
+                tags,
+                importance,
+                createdAt: new Date().toISOString()
+            };
+
+            ideasData.push(idea);
+            saveData('oblivion_ideas', ideasData);
+            closeIdeaModal();
+            renderIdeas();
+            updateDashboard();
+            drawIdeaNetwork();
+        }
+
+        function renderIdeas(filter = 'all') {
+            const container = document.getElementById('ideas-container');
+            container.innerHTML = '';
+
+            const filtered = filter === 'all' ? ideasData : ideasData.filter(i => i.importance === filter);
+
+            filtered.forEach(idea => {
+                const card = document.createElement('div');
+                card.className = 'card-custom';
+                card.innerHTML = `
+                    <div style="display:flex; justify-content:space-between; align-items:start;">
+                        <div style="flex:1;">
+                            <h4 class="card-title">${escapeHtml(idea.title)}</h4>
+                            <p class="card-text">${escapeHtml(idea.description)}</p>
+                            <div style="margin:0.5rem 0;">
+                                <span class="badge-custom badge-${idea.importance.toLowerCase()}">${idea.importance}</span>
+                                ${idea.tags.map(tag => `<span class="badge-custom" style="background-color:rgba(0,255,159,0.2); border:1px solid #00FF9F;">${escapeHtml(tag)}</span>`).join('')}
+                            </div>
+                        </div>
+                        <div>
+                            <button class="btn-custom btn-secondary-custom" onclick="deleteIdea('${idea.id}')" style="padding:0.4rem 0.8rem; font-size:0.8rem;" data-i18n="delete">Delete</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function deleteIdea(id) {
+            const index = ideasData.findIndex(i => i.id === id);
+            if (index !== -1) {
+                ideasData.splice(index, 1);
+                saveData('oblivion_ideas', ideasData);
+                renderIdeas();
+                updateDashboard();
+                drawIdeaNetwork();
+            }
+        }
+
+        function filterIdeas(importance) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            renderIdeas(importance);
+        }
+
+        // ========== DASHBOARD ==========
+        function updateDashboard() {
+            document.getElementById('goals-count').textContent = goalsData.length;
+            document.getElementById('projects-count').textContent = projectsData.length;
+            document.getElementById('ideas-count').textContent = ideasData.length;
+            generateAISuggestions();
+        }
+
+        function generateAISuggestions() {
+            const suggestions = [];
+            const container = document.getElementById('ai-suggestions-container');
+            container.innerHTML = '';
+
+            if (goalsData.some(g => g.priority === 'High' && g.status === 'Active')) {
+                suggestions.push(translations[currentLanguage]['focus_high_goals'] || '📌 Focus on high priority goals');
+            }
+
+            if (projectsData.some(p => p.status === 'On Hold')) {
+                suggestions.push(translations[currentLanguage]['review_inactive'] || '⚠️ Review inactive projects');
+            }
+
+            if (ideasData.some(i => i.importance === 'High')) {
+                suggestions.push(translations[currentLanguage]['expand_promising'] || '💡 Expand promising ideas');
+            }
+
+            if (suggestions.length === 0) {
+                suggestions.push('All systems optimal');
+            }
+
+            suggestions.forEach(suggestion => {
+                const div = document.createElement('div');
+                div.className = 'ai-suggestion';
+                div.textContent = suggestion;
+                container.appendChild(div);
+            });
+        }
+
+        // ========== CHARTS ==========
+        let goalsChart = null;
+        let projectsChart = null;
+        let goalsCompletionChart = null;
+        let projectsDistributionChart = null;
+        let ideasImportanceChart = null;
+
+        function renderDashboardCharts() {
+            const goalsCtx = document.getElementById('goalsChart');
+            const projectsCtx = document.getElementById('projectsChart');
+
+            if (!goalsCtx || !projectsCtx) return;
+
+            const goalsCompleted = goalsData.filter(g => g.status === 'Completed').length;
+            const goalsActive = goalsData.filter(g => g.status === 'Active').length;
+
+            if (goalsChart) goalsChart.destroy();
+            goalsChart = new Chart(goalsCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Active', 'Completed'],
+                    datasets: [{
+                        label: 'Goals Progress',
+                        data: [goalsActive, goalsCompleted],
+                        borderColor: '#00FF9F',
+                        backgroundColor: 'rgba(0, 255, 159, 0.1)',
+                        borderWidth: 2,
+                        tension: 0.4,
+                        fill: true,
+                        pointBackgroundColor: '#FF3F6C',
+                        pointBorderColor: '#00FF9F',
+                        pointRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: { color: '#E5E5E5' }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            ticks: { color: '#E5E5E5' },
+                            grid: { color: '#333' }
+                        },
+                        x: {
+                            ticks: { color: '#E5E5E5' },
+                            grid: { color: '#333' }
+                        }
+                    }
+                }
+            });
+
+            const activeProjects = projectsData.filter(p => p.status === 'Active').length;
+            const completedProjects = projectsData.filter(p => p.status === 'Completed').length;
+            const onHoldProjects = projectsData.filter(p => p.status === 'On Hold').length;
+
+            if (projectsChart) projectsChart.destroy();
+            projectsChart = new Chart(projectsCtx, {
+                type: 'pie',
+                data: {
+                    labels: ['Active', 'Completed', 'On Hold'],
+                    datasets: [{
+                        data: [activeProjects, completedProjects, onHoldProjects],
+                        backgroundColor: ['#00FF9F', '#FF3F6C', '#666'],
+                        borderColor: '#0B0B0B',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: { color: '#E5E5E5' }
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderAnalyticsCharts() {
+            const goalsCompCtx = document.getElementById('goalsCompletionChart');
+            const projectsDistCtx = document.getElementById('projectsDistributionChart');
+            const ideasImpCtx = document.getElementById('ideasImportanceChart');
+
+            if (!goalsCompCtx || !projectsDistCtx || !ideasImpCtx) return;
+
+            const goalsCompleted = goalsData.filter(g => g.status === 'Completed').length;
+            const goalsActive = goalsData.filter(g => g.status === 'Active').length;
+
+            if (goalsCompletionChart) goalsCompletionChart.destroy();
+            goalsCompletionChart = new Chart(goalsCompCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Active', 'Completed'],
+                    datasets: [{
+                        label: 'Goals',
+                        data: [goalsActive, goalsCompleted],
+                        backgroundColor: ['#00FF9F', '#FF3F6C'],
+                        borderColor: ['#00FF9F', '#FF3F6C'],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { labels: { color: '#E5E5E5' } }
+                    },
+                    scales: {
+                        y: {
+                            ticks: { color: '#E5E5E5' },
+                            grid: { color: '#333' }
+                        },
+                        x: {
+                            ticks: { color: '#E5E5E5' },
+                            grid: { color: '#333' }
+                        }
+                    }
+                }
+            });
+
+            const activeProjects = projectsData.filter(p => p.status === 'Active').length;
+            const completedProjects = projectsData.filter(p => p.status === 'Completed').length;
+            const onHoldProjects = projectsData.filter(p => p.status === 'On Hold').length;
+
+            if (projectsDistributionChart) projectsDistributionChart.destroy();
+            projectsDistributionChart = new Chart(projectsDistCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Active', 'Completed', 'On Hold'],
+                    datasets: [{
+                        data: [activeProjects, completedProjects, onHoldProjects],
+                        backgroundColor: ['#00FF9F', '#FF3F6C', '#666'],
+                        borderColor: '#0B0B0B',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { labels: { color: '#E5E5E5' } }
+                    }
+                }
+            });
+
+            const highIdeas = ideasData.filter(i => i.importance === 'High').length;
+            const mediumIdeas = ideasData.filter(i => i.importance === 'Medium').length;
+            const lowIdeas = ideasData.filter(i => i.importance === 'Low').length;
+
+            if (ideasImportanceChart) ideasImportanceChart.destroy();
+            ideasImportanceChart = new Chart(ideasImpCtx, {
+                type: 'radar',
+                data: {
+                    labels: ['High', 'Medium', 'Low'],
+                    datasets: [{
+                        label: 'Ideas by Importance',
+                        data: [highIdeas, mediumIdeas, lowIdeas],
+                        borderColor: '#00FF9F',
+                        backgroundColor: 'rgba(0, 255, 159, 0.2)',
+                        pointBackgroundColor: '#FF3F6C',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { labels: { color: '#E5E5E5' } }
+                    },
+                    scales: {
+                        r: {
+                            ticks: { color: '#E5E5E5' },
+                            grid: { color: '#333' }
+                        }
+                    }
+                }
+            });
+        }
+
+        // ========== IDEA NETWORK ==========
+        function drawIdeaNetwork() {
+            const canvas = document.getElementById('ideaNetwork');
+            if (!canvas) return;
+
+            const ctx = canvas.getContext('2d');
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+
+            // Clear canvas
+            ctx.fillStyle = '#0B0B0B';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            if (ideasData.length === 0) {
+                ctx.fillStyle = '#666';
+                ctx.font = '16px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('Add ideas to visualize network', canvas.width / 2, canvas.height / 2);
+                return;
+            }
+
+            // Position nodes in circle
+            const nodeRadius = 30;
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const circleRadius = Math.min(canvas.width, canvas.height) / 3;
+
+            const nodes = ideasData.map((idea, index) => {
+                const angle = (index / ideasData.length) * Math.PI * 2;
+                return {
+                    x: centerX + Math.cos(angle) * circleRadius,
+                    y: centerY + Math.sin(angle) * circleRadius,
+                    idea,
+                    index
+                };
+            });
+
+            // Draw connections
+            ctx.strokeStyle = 'rgba(0, 255, 159, 0.3)';
+            ctx.lineWidth = 1;
+            nodes.forEach((node, i) => {
+                if (i < nodes.length - 1) {
+                    ctx.beginPath();
+                    ctx.moveTo(node.x, node.y);
+                    ctx.lineTo(nodes[i + 1].x, nodes[i + 1].y);
+                    ctx.stroke();
+                }
+            });
+
+            // Draw nodes
+            nodes.forEach(node => {
+                const importance = node.idea.importance;
+                let color = '#00FF9F';
+                if (importance === 'High') color = '#FF3F6C';
+                else if (importance === 'Medium') color = '#00FF9F';
+                else color = '#666';
+
+                // Node circle
+                ctx.fillStyle = color;
+                ctx.beginPath();
+                ctx.arc(node.x, node.y, nodeRadius, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Node border
+                ctx.strokeStyle = '#0B0B0B';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                // Node text
+                ctx.fillStyle = '#0B0B0B';
+                ctx.font = 'bold 12px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                const title = node.idea.title.substring(0, 3);
+                ctx.fillText(title, node.x, node.y);
+            });
+        }
+
+        // ========== SETTINGS ==========
+        function exportData() {
+            const data = {
+                goals: goalsData,
+                projects: projectsData,
+                ideas: ideasData,
+                exportedAt: new Date().toISOString()
+            };
+            const json = JSON.stringify(data, null, 2);
+            const blob = new Blob([json], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'oblivion-hub-export.json';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function clearAllData() {
+            if (confirm('Are you absolutely sure? This will delete all your goals, projects, and ideas. This cannot be undone.')) {
+                localStorage.removeItem('oblivion_goals');
+                localStorage.removeItem('oblivion_projects');
+                localStorage.removeItem('oblivion_ideas');
+                goalsData.length = 0;
+                projectsData.length = 0;
+                ideasData.length = 0;
+                location.reload();
+            }
+        }
+
+        // ========== UTILITIES ==========
+        function escapeHtml(text) {
+            const map = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            };
+            return text.replace(/[&<>"']/g, m => map[m]);
+        }
+
+        // ========== INITIALIZATION ==========
+        document.addEventListener('DOMContentLoaded', () => {
+            applyTranslations();
+            renderGoals();
+            renderProjects();
+            renderIdeas();
+            updateDashboard();
+
+            // Close modals when clicking outside
+            window.onclick = function(event) {
+                const goalModal = document.getElementById('goalModal');
+                const projectModal = document.getElementById('projectModal');
+                const ideaModal = document.getElementById('ideaModal');
+
+                if (event.target === goalModal) goalModal.style.display = 'none';
+                if (event.target === projectModal) projectModal.style.display = 'none';
+                if (event.target === ideaModal) ideaModal.style.display = 'none';
+            };
+
+            // Set active language button
+            const langBtn = document.querySelector(`button[onclick="setLanguage('${currentLanguage}')"]`);
+            if (langBtn) langBtn.classList.add('active');
+        });
+
+        // Initial dashboard render
+        setTimeout(() => {
+            updateDashboard();
+            renderDashboardCharts();
+        }, 500);
+    </script>
+</body>
+</html>
